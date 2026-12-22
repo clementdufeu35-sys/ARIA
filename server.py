@@ -6,6 +6,13 @@ from openai import OpenAI
 
 app = Flask(__name__)
 
+@app.route("/<path:filename>")
+def frontend_files(filename):
+    if filename not in ["style.css", "script.js"]:
+        return jsonify({"error": "Fichier introuvable"}), 404
+
+    return send_from_directory(".", filename)
+    
 CORS(app)
 
 client = OpenAI()
