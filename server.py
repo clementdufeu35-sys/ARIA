@@ -24,7 +24,7 @@ def chat():
 
     try:
         response = client.responses.create(
-            model="gpt-6.3-astra",
+            model="gpt-6.2-sol",
             instructions=(
                 "Tu es ARIA, une assistante IA utile et prudente. "
                 "Tu réponds toujours en français, avec des mots simples."
