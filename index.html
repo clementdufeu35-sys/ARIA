@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+    <title>ARIA - Assistant personnel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="header">
+            <div class="logo">ARIA</div>
+            <div class="status">
+                <span class="dot"></span>
+                EN LIGNE
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="orb-container">
+                <div class="orb">
+                    <div class="orb-core"></div>
+                    <div class="orb-wave wave-one"></div>
+                    <div class="orb-wave wave-two"></div>
+                    <div class="orb-wave wave-three"></div>
+                </div>
+            </div>
+
+            <h1>Bonjour, je suis ARIA.</h1>
+            <p>Ton intelligence artificielle personnelle.</p>
+        </section>
+
+        <section class="chat" id="chat">
+            <div class="message aria">
+                <strong>ARIA</strong>
+                Bonjour ! Je suis prête à faire ta connaissance.
+            </div>
+        </section>
+
+        <section class="controls">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Écris un message..."
+                autocomplete="off"
+            >
+
+            <button id="voiceBtn" title="Parler">🎙️</button>
+            <button id="sendBtn" title="Envoyer">➤</button>
+            <button id="soundToggleBtn" type="button">
+                🔊 Son activé
+            </button>
+        </section>
+
+        <footer>
+            ARIA · Artificial Responsive Intelligence Assistant
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
