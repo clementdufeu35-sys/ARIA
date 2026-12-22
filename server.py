@@ -1,6 +1,6 @@
 
 import os
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from openai import OpenAI
 
@@ -12,7 +12,7 @@ client = OpenAI()
 
 @app.route("/", methods=["GET"])
 def home():
-    return jsonify({"status": "ARIA est en ligne !"})
+    return send_from_directory(".", "index.html")
 
 @app.route("/chat", methods=["POST"])
 def chat():
