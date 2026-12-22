@@ -7,6 +7,7 @@ const orb = document.querySelector(".orb");
 const soundToggleBtn = document.getElementById("soundToggleBtn");
 
 let soundEnabled = true;
+let sending = false;
 
 // Animation de la sphère ARIA
 function setOrbState(state) {
@@ -41,6 +42,8 @@ if (soundToggleBtn) {
 
 // Ajouter un message dans la discussion
 function addMessage(author, text, type) {
+    if (!chat) return;
+
     const message = document.createElement("div");
     message.className = "message " + type;
 
@@ -57,44 +60,22 @@ function addMessage(author, text, type) {
     chat.scrollTop = chat.scrollHeight;
 }
 
-// Réponses temporaires
-function getResponse(text) {
-    const message = text.toLowerCase();
-
-    if (message.includes("bonjour") || message.includes("salut")) {
-        return "Bonjour ! Je suis ARIA. Comment puis-je t'aider ?";
-    }
-
-    if (message.includes("comment tu t'appelles")) {
-        return "Je m'appelle ARIA, ton intelligence artificielle personnelle.";
-    }
-
-    if (message.includes("heure")) {
-        return "Je pourrai bientôt te donner l'heure exacte !";
-    }
-
-    if (message.includes("qui es-tu")) {
-        return "Je suis ARIA, ton assistante intelligente.";
-    }
-
-    if (message.includes("merci")) {
-        return "Avec plaisir !";
-    }
-
-    return "J'ai bien reçu ton message.";
-}
-
 // Envoyer un message au serveur IA
 async function sendMessage() {
+    if (!input || sending) return;
+
     const text = input.value.trim();
 
     if (text === "") return;
 
     addMessage("TOI", text, "user");
     input.value = "";
+    sending = true;
+
+    if (sendBtn) sendBtn.disabled = true;
 
     try {
-       const result = await fetch("/chat", {
+        const result = await fetch("/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -104,30 +85,36 @@ async function sendMessage() {
             })
         });
 
+        const data = await result.json();
+
         if (!result.ok) {
-            throw new Error("Erreur du serveur");
+            throw new Error(data.error || "Erreur du serveur");
         }
 
-        const data = await result.json();
-        const response = data.response;
-
-        if (!response) {
+        if (!data.response) {
             throw new Error("Réponse vide du serveur");
         }
 
-        addMessage("ARIA", response, "aria");
+        addMessage("ARIA", data.response, "aria");
 
         setOrbState("speaking");
-        speak(response);
+        speak(data.response);
 
     } catch (error) {
+        console.error("Erreur ARIA :", error);
+
         addMessage(
             "ARIA",
-            "Je n'arrive pas à contacter mon serveur. Vérifie qu'il est démarré.",
+            "Je n'arrive pas à contacter mon serveur. " +
+            "Erreur : " + error.message,
             "aria"
         );
 
         setOrbState("idle");
+
+    } finally {
+        sending = false;
+        if (sendBtn) sendBtn.disabled = false;
     }
 }
 
@@ -147,12 +134,7 @@ if (input) {
 
 // Synthèse vocale
 function speak(text) {
-    if (!soundEnabled) {
-        setOrbState("idle");
-        return;
-    }
-
-    if (!("speechSynthesis" in window)) {
+    if (!soundEnabled || !("speechSynthesis" in window)) {
         setOrbState("idle");
         return;
     }
@@ -165,13 +147,8 @@ function speak(text) {
     voice.rate = 1;
     voice.pitch = 1;
 
-    voice.onend = () => {
-        setOrbState("idle");
-    };
-
-    voice.onerror = () => {
-        setOrbState("idle");
-    };
+    voice.onend = () => setOrbState("idle");
+    voice.onerror = () => setOrbState("idle");
 
     speechSynthesis.speak(voice);
 }
