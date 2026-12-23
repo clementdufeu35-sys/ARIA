@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,59 +9,102 @@
 </head>
 
 <body>
-    <main class="app">
+    <div class="app-layout">
 
-        <header class="header">
-            <div class="logo">ARIA</div>
-            <div class="status">
-                <span class="dot"></span>
-                EN LIGNE
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">ARIA</div>
+                <button id="newChatBtn" type="button">+ Nouvelle conversation</button>
             </div>
-        </header>
 
-        <section class="hero">
-            <div class="orb-container">
-                <div class="orb">
-                    <div class="orb-core"></div>
-                    <div class="orb-wave wave-one"></div>
-                    <div class="orb-wave wave-two"></div>
-                    <div class="orb-wave wave-three"></div>
+            <div class="conversation-section">
+                <p class="sidebar-label">MES CONVERSATIONS</p>
+                <div id="conversationList"></div>
+            </div>
+
+            <div class="account-area" id="accountArea">
+                <button id="accountBtn" type="button">Se connecter</button>
+            </div>
+        </aside>
+
+        <main class="app">
+            <header class="header">
+                <button id="menuBtn" type="button" aria-label="Ouvrir le menu">☰</button>
+                <div class="logo">ARIA</div>
+                <div class="status">
+                    <span class="dot"></span>
+                    EN LIGNE
                 </div>
-            </div>
+            </header>
 
-            <h1>Bonjour, je suis ARIA.</h1>
-            <p>Ton intelligence artificielle personnelle.</p>
-        </section>
+            <section class="hero">
+                <div class="orb-container">
+                    <div class="orb">
+                        <div class="orb-core"></div>
+                        <div class="orb-wave wave-one"></div>
+                        <div class="orb-wave wave-two"></div>
+                        <div class="orb-wave wave-three"></div>
+                    </div>
+                </div>
 
-        <section class="chat" id="chat">
-            <div class="message aria">
-                <strong>ARIA</strong>
-                Bonjour ! Je suis prête à faire ta connaissance.
-            </div>
-        </section>
+                <h1>Bonjour, je suis ARIA.</h1>
+                <p>Ton intelligence artificielle personnelle.</p>
+            </section>
 
-        <section class="controls">
-            <input
-                type="text"
-                id="userInput"
-                placeholder="Écris un message..."
-                autocomplete="off"
-            >
+            <section class="chat" id="chat">
+                <div class="message aria">
+                    <strong>ARIA</strong>
+                    <p>Bonjour ! Je suis prête à faire ta connaissance.</p>
+                </div>
+            </section>
 
-            <button id="voiceBtn" title="Parler">🎙️</button>
-            <button id="sendBtn" title="Envoyer">➤</button>
-            <button id="soundToggleBtn" type="button">
-                🔊 Son activé
+            <section class="controls">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Écris un message..."
+                    autocomplete="off"
+                >
+
+                <button id="voiceBtn" title="Parler" type="button">🎙️</button>
+                <button id="sendBtn" title="Envoyer" type="button">➤</button>
+                <button id="soundToggleBtn" type="button">
+                    🔊 Son activé
+                </button>
+            </section>
+
+            <footer>
+                ARIA · Artificial Responsive Intelligence Assistant
+            </footer>
+        </main>
+    </div>
+
+    <div class="auth-overlay" id="authOverlay" hidden>
+        <div class="auth-panel">
+            <button id="closeAuthBtn" class="close-auth" type="button">✕</button>
+
+            <h2 id="authTitle">Connexion à ARIA</h2>
+            <p id="authDescription">Retrouve tes conversations personnelles.</p>
+
+            <form id="authForm">
+                <label for="authEmail">Adresse e-mail</label>
+                <input id="authEmail" type="email" required autocomplete="email">
+
+                <label for="authPassword">Mot de passe</label>
+                <input id="authPassword" type="password" required minlength="6" autocomplete="current-password">
+
+                <button id="authSubmitBtn" type="submit">Se connecter</button>
+            </form>
+
+            <p id="authMessage" role="status"></p>
+
+            <button id="switchAuthBtn" type="button">
+                Créer un compte
             </button>
-        </section>
+        </div>
+    </div>
 
-        <footer>
-            ARIA · Artificial Responsive Intelligence Assistant
-        </footer>
-
-    </main>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 </body>
 </html>
-
