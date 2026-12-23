@@ -1,705 +1,237 @@
+/* =================================
+   STRUCTURE ARIA AVEC BARRE LATÉRALE
+================================= */
 
-/* ========================================
-   ARIA - STYLE PRINCIPAL
-======================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
+.app-layout {
+    display: flex;
     min-height: 100vh;
-    background:
-        radial-gradient(
-            ellipse at 50% 35%,
-            #14264b 0%,
-            #080d20 48%,
-            #030611 100%
-        );
-
-    color: #fff;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
-}
-
-.app {
     width: 100%;
-    max-width: 900px;
-    min-height: 100vh;
-    margin: auto;
-    padding: 25px;
-
-    display: flex;
-    flex-direction: column;
 }
 
-/* ========================================
-   HEADER
-======================================== */
-
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 8px;
-    color: #b7eaff;
-    text-shadow: 0 0 20px #36baff;
-}
-
-.status {
-    font-size: 12px;
-    color: #8beaff;
-    letter-spacing: 2px;
-}
-
-.dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: #35ffb0;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #35ffb0;
-    margin-right: 5px;
-}
-
-/* ========================================
-   HERO
-======================================== */
-
-.hero {
-    text-align: center;
-    margin-top: 45px;
-}
-
-.orb-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 10px 0 35px;
-    min-height: 300px;
-}
-
-/* ========================================
-   SPHERE ARIA
-======================================== */
-
-.orb {
-    position: relative;
+.sidebar {
     width: 270px;
-    height: 270px;
-    border-radius: 50%;
-    overflow: hidden;
-    isolation: isolate;
-
-    background:
-        radial-gradient(
-            ellipse at 35% 25%,
-            #f0ffff 0%,
-            #9af4ff 5%,
-            #35caff 16%,
-            #1264bd 38%,
-            #101b50 68%,
-            #05091d 100%
-        );
-
-    box-shadow:
-        0 0 25px #43dfff88,
-        0 0 65px #167dff66,
-        0 0 120px #5146ff44,
-        inset -25px -30px 45px #020617,
-        inset 10px 10px 30px #c4faff88;
-
-    animation: orbFloat 6s ease-in-out infinite;
-    transition: box-shadow 0.5s ease;
-}
-
-/* Reflet extérieur */
-
-.orb::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: 50%;
-    z-index: 5;
-
-    background:
-        linear-gradient(
-            135deg,
-            #ffffff66 0%,
-            transparent 25%,
-            transparent 70%,
-            #62caff22 100%
-        );
-
-    box-shadow:
-        inset 4px 5px 15px #ffffff66,
-        inset -12px -15px 30px #020617cc;
-
-    pointer-events: none;
-}
-
-/* Lumière supérieure */
-
-.orb::after {
-    content: "";
-    position: absolute;
-    width: 70%;
-    height: 30%;
-    top: 5%;
-    left: 15%;
-    border-radius: 50%;
-
-    background: #d8ffff;
-    filter: blur(28px);
-    opacity: 0.55;
-
-    transform: rotate(-25deg);
-    z-index: 6;
-}
-
-/* Cœur lumineux */
-
-.orb-core {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 50%,
-            #ffffff22 0%,
-            #31dfff55 30%,
-            #705aff77 55%,
-            transparent 75%
-        );
-
-    filter: blur(15px);
-    animation: corePulse 5s ease-in-out infinite;
-}
-
-/* Ondes liquides */
-
-.orb-wave {
-    position: absolute;
-    width: 160%;
-    height: 48%;
-    left: -30%;
-
-    border-radius: 50%;
-    filter: blur(13px);
-    mix-blend-mode: screen;
-}
-
-.wave-one {
-    top: 20%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #00eaff,
-        #419bff,
-        #a65cff,
-        transparent
-    );
-
-    transform: rotate(-25deg);
-    animation: waveOne 7s ease-in-out infinite alternate;
-}
-
-.wave-two {
-    top: 40%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #6555ff,
-        #20dfff,
-        #c2ffff,
-        transparent
-    );
-
-    transform: rotate(20deg);
-    opacity: 0.85;
-
-    animation: waveTwo 8s ease-in-out infinite alternate;
-}
-
-.wave-three {
-    top: 57%;
-    height: 30%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #167cff,
-        #a15cff,
-        #20dfff,
-        transparent
-    );
-
-    transform: rotate(-15deg);
-    opacity: 0.75;
-
-    animation: waveThree 6s ease-in-out infinite alternate;
-}
-
-/* ========================================
-   ANIMATIONS
-======================================== */
-
-@keyframes orbFloat {
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-9px) scale(1.025);
-    }
-}
-
-@keyframes corePulse {
-    0%, 100% {
-        transform: scale(0.9) rotate(0deg);
-        opacity: 0.65;
-    }
-
-    50% {
-        transform: scale(1.12) rotate(20deg);
-        opacity: 1;
-    }
-}
-
-@keyframes waveOne {
-    from {
-        transform: translate(-15px, -10px) rotate(-25deg);
-    }
-
-    to {
-        transform: translate(20px, 15px) rotate(-10deg);
-    }
-}
-
-@keyframes waveTwo {
-    from {
-        transform: translate(15px, 10px) rotate(20deg);
-    }
-
-    to {
-        transform: translate(-20px, -15px) rotate(10deg);
-    }
-}
-
-@keyframes waveThree {
-    from {
-        transform: translate(-10px, 8px) rotate(-15deg);
-    }
-
-    to {
-        transform: translate(15px, -12px) rotate(12deg);
-    }
-}
-
-/* ========================================
-   ETAT : ARIA ECOUTE
-======================================== */
-
-.orb.listening {
-    box-shadow:
-        0 0 35px #00eaff,
-        0 0 90px #168cffaa,
-        0 0 150px #6555ff66,
-        inset 0 0 35px #a5faff66;
-}
-
-.orb.listening .orb-wave {
-    animation-duration: 2s;
-}
-
-/* ========================================
-   ETAT : ARIA PARLE
-======================================== */
-
-.orb.speaking {
-    box-shadow:
-        0 0 40px #73f5ff,
-        0 0 100px #287dff,
-        0 0 160px #8455ff88,
-        inset 0 0 40px #d4ffff88;
-}
-
-.orb.speaking .orb-core {
-    animation-duration: 1.2s;
-}
-
-.orb.speaking .orb-wave {
-    animation-duration: 2.5s;
-}
-
-/* ========================================
-   TITRES
-======================================== */
-
-.hero h1 {
-    font-size: 28px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #9eb9d9;
-}
-
-/* ========================================
-   DISCUSSION
-======================================== */
-
-.chat {
-    flex: 1;
-    margin-top: 35px;
-    padding: 20px;
-
-    background: #0c193080;
-    border: 1px solid #45638b66;
-    border-radius: 18px;
-
-    min-height: 180px;
-    backdrop-filter: blur(15px);
-}
-
-.message {
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    line-height: 1.5;
-}
-
-.message strong {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.message p {
-    overflow-wrap: anywhere;
-}
-
-.aria {
-    background: #142b49;
-    border-left: 3px solid #65e5ff;
-}
-
-.user {
-    background: #20365a;
-    border-left: 3px solid #9a8cff;
-}
-
-/* ========================================
-   CONTROLES
-======================================== */
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.controls input {
-    flex: 1;
-    min-width: 0;
-
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #45638b;
-
-    background: #0c1930;
-    color: white;
-    font-size: 16px;
-}
-
-.controls input:focus {
-    outline: none;
-    border-color: #54dfff;
-    box-shadow: 0 0 12px #36baff55;
-}
-
-.controls button {
-    min-width: 50px;
-    padding: 10px;
-
-    border: 1px solid #6b8dff55;
-    border-radius: 12px;
-
-    background: linear-gradient(
-        135deg,
-        #1679b9,
-        #4546a5
-    );
-
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-
-    transition: 0.2s;
-}
-
-.controls button:hover {
-    box-shadow: 0 0 18px #3e9dff88;
-    transform: translateY(-2px);
-}
-
-#soundToggleBtn {
-    font-size: 13px;
-    padding: 10px 14px;
-}
-
-/* ========================================
-   FOOTER
-======================================== */
-
-footer {
-    text-align: center;
-    margin-top: 25px;
-    color: #627b9e;
-    font-size: 11px;
-}
-
-/* ========================================
-   VERSION MOBILE / TABLETTE
-======================================== */
-
-@media (max-width: 600px) {
-    .app {
-        padding: 18px;
-    }
-
-    .orb {
-        width: 210px;
-        height: 210px;
-    }
-
-    .orb-container {
-        min-height: 240px;
-    }
-
-    .hero h1 {
-        font-size: 23px;
-    }
-
-    .controls input {
-        width: 100%;
-        flex-basis: 100%;
-    }
-}
-
-/* Respect des préférences de mouvement */
-
-@media (prefers-reduced-motion: reduce) {
-    .orb,
-    .orb-core,
-    .orb-wave {
-        animation: none !important;
-    }
-}
-
-/* =================================
-   ARIA - SPHERE ROSE / FUCHSIA / VIOLET
-================================= */
-
-.orb {
-    position: relative;
-    background:
-        radial-gradient(
-            circle at 30% 25%,
-            rgba(255, 190, 245, 0.9),
-            transparent 25%
-        ),
-        radial-gradient(
-            circle at 70% 70%,
-            rgba(190, 50, 255, 0.85),
-            transparent 40%
-        ),
-        radial-gradient(
-            circle at 35% 75%,
-            rgba(255, 40, 170, 0.8),
-            transparent 45%
-        ),
-        radial-gradient(
-            circle at center,
-            rgba(110, 30, 190, 0.8),
-            rgba(25, 10, 65, 0.3)
-        );
-
-    border: 1px solid rgba(255, 180, 255, 0.35);
-    border-radius: 50%;
-    overflow: hidden;
-
-    box-shadow:
-        0 0 25px rgba(255, 50, 200, 0.35),
-        0 0 60px rgba(170, 50, 255, 0.3),
-        inset 0 0 35px rgba(255, 180, 255, 0.25);
-
-    backdrop-filter: blur(8px);
-}
-
-/* Reflets transparents */
-.orb::before {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    border-radius: 50%;
-
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.55),
-        transparent 35%,
-        rgba(255, 70, 220, 0.2) 65%,
-        transparent
-    );
-
-    filter: blur(5px);
-    animation: ariaColors 7s ease-in-out infinite alternate;
-}
-
-/* Lumière intérieure */
-.orb::after {
-    content: "";
-    position: absolute;
-    inset: 15%;
-    border-radius: 50%;
-
-    background: radial-gradient(
-        circle,
-        rgba(255, 100, 220, 0.35),
-        rgba(160, 50, 255, 0.15) 45%,
-        transparent 70%
-    );
-
-    filter: blur(12px);
-    animation: ariaPulse 4s ease-in-out infinite;
-}
-
-/* Centre lumineux */
-.orb-core {
-    background: radial-gradient(
-        circle,
-        rgba(255, 220, 255, 0.9),
-        rgba(255, 80, 210, 0.5) 35%,
-        rgba(150, 40, 255, 0.2) 70%,
-        transparent
-    );
-
-    filter: blur(8px);
-}
-
-/* Ondes lumineuses */
-.orb-wave {
-    border-color: rgba(255, 140, 245, 0.35);
-    box-shadow:
-        0 0 15px rgba(255, 70, 220, 0.25);
-}
-
-/* Animation des couleurs */
-@keyframes ariaColors {
-    0% {
-        transform: rotate(0deg) scale(0.95);
-        filter: hue-rotate(0deg) blur(5px);
-    }
-
-    100% {
-        transform: rotate(180deg) scale(1.08);
-        filter: hue-rotate(25deg) blur(8px);
-    }
-}
-
-/* Pulsation */
-@keyframes ariaPulse {
-    0%, 100% {
-        transform: scale(0.9);
-        opacity: 0.55;
-    }
-
-    50% {
-        transform: scale(1.1);
-        opacity: 1;
-    }
-}
-
-/* État écoute */
-.orb.listening {
-    box-shadow:
-        0 0 35px rgba(255, 50, 200, 0.7),
-        0 0 80px rgba(180, 40, 255, 0.5);
-}
-
-/* État parole */
-.orb.speaking {
-    box-shadow:
-        0 0 45px rgba(255, 100, 230, 0.8),
-        0 0 100px rgba(150, 50, 255, 0.65);
-}
-
-/* =================================
-   ARIA - PRESENTATION DES MESSAGES
-================================= */
-
-.chat {
+    min-width: 270px;
+    background: #080d20;
+    border-right: 1px solid rgba(255,255,255,0.08);
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: 20px;
+    padding: 18px 14px;
+    z-index: 20;
+}
+
+.sidebar-header {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.sidebar-header .logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #fff;
+    padding: 8px;
+}
+
+#newChatBtn,
+#accountBtn {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    padding: 13px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+#newChatBtn:hover,
+#accountBtn:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.conversation-section {
+    margin-top: 30px;
+    flex: 1;
     overflow-y: auto;
 }
 
-/* Messages communs */
-.message {
-    max-width: 75%;
-    padding: 14px 18px;
-    border-radius: 18px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+.sidebar-label {
+    color: #9299b5;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 0 8px;
 }
 
-/* Réponses ARIA à gauche */
-.message.aria {
-    align-self: flex-start;
-    background: rgba(145, 75, 210, 0.13);
-    border: 1px solid rgba(200, 130, 255, 0.2);
-    border-bottom-left-radius: 5px;
-    color: #f3eaff;
+#conversationList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-/* Tes messages à droite */
-.message.user {
-    align-self: flex-end;
-    background: linear-gradient(
-        135deg,
-        rgba(210, 65, 190, 0.25),
-        rgba(125, 55, 205, 0.25)
-    );
-    border: 1px solid rgba(230, 130, 255, 0.25);
-    border-bottom-right-radius: 5px;
+.conversation-item {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    color: #dce1f5;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+    background: rgba(255,255,255,0.09);
+}
+
+.account-area {
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.app {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =================================
+   BOUTON MENU MOBILE
+================================= */
+
+#menuBtn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* =================================
+   PANNEAU DE CONNEXION
+================================= */
+
+.auth-overlay[hidden] {
+    display: none;
+}
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 410px;
+    background: #111a35;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 20px 70px rgba(0,0,0,0.4);
     color: white;
 }
 
-/* Nom de l'expéditeur */
-.message strong {
-    display: block;
-    font-size: 12px;
-    margin-bottom: 6px;
-    letter-spacing: 1px;
-    opacity: 0.8;
+.auth-panel h2 {
+    margin: 0 0 10px;
 }
 
-/* Texte du message */
-.message p {
-    margin: 0;
-    white-space: pre-wrap;
+.auth-panel p {
+    color: #aab3d2;
+}
+
+.auth-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.auth-panel label {
+    font-size: 13px;
+    color: #dce1f5;
+}
+
+.auth-panel input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: #080d20;
+    color: white;
+    outline: none;
+}
+
+.auth-panel input:focus {
+    border-color: #d45adf;
+}
+
+#authSubmitBtn {
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #d94dbb, #8659e9);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#switchAuthBtn {
+    margin-top: 16px;
+    background: transparent;
+    border: none;
+    color: #e49be9;
+    cursor: pointer;
+}
+
+.close-auth {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* =================================
+   AFFICHAGE SUR TÉLÉPHONE
+================================= */
+
+@media (max-width: 760px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: 15px 0 40px rgba(0,0,0,0.3);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    #menuBtn {
+        display: block;
+    }
+
+    .app {
+        width: 100%;
+    }
 }
